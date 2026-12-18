@@ -227,6 +227,9 @@ namespace MapsExplorer
 					case DungeonExploreMode.HeroDamages:     //	Дамаг, наносимый героями
 						_explorer = new HeroDamageExplorer();
 						break;
+					case DungeonExploreMode.BossDamages:     //	Дамаг, наносимый боссами
+						_explorer = new BossDamageExplorer();
+						break;
 					case DungeonExploreMode.VoicesAndParts:     //	Гласы и запчасти с боссов
 						_explorer = new VoicesAndPartsExplorer();
 						break;

@@ -16,6 +16,7 @@ namespace MapsExplorer
 		public int UniqueSteps;
 		public int BossFights;
 		public List<Boss> Bosses = new List<Boss>();
+		public List<string>[] StepTexts;
 		public List<string> Coupons = new List<string>();
 		public List<VoiceKind>[] Voices;
 		public int VoicesCount;

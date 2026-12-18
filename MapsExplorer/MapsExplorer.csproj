@@ -92,6 +92,7 @@
     <Compile Include="Explorer\Explorers\Dunges\BossLootExplorer.cs" />
     <Compile Include="Explorer\Explorers\Dunges\HalfTrueHintsExplorer.cs" />
     <Compile Include="Explorer\Explorers\Dunges\HeroDamageExplorer.cs" />
+    <Compile Include="Explorer\Explorers\Dunges\BossDamageExplorer.cs" />
     <Compile Include="Explorer\Explorers\Dunges\RotationsExplorer.cs" />
     <Compile Include="Explorer\Explorers\Dunges\TimeStatisticExplorer.cs" />
     <Compile Include="Explorer\Explorers\Dunges\TribblesWithBossesExplorer.cs" />

@@ -28,5 +28,6 @@ public enum DungeonExploreMode
 	TimeStatistic,
 	HalfTrueHints,
 	HeroDamages,
+	BossDamages,
 	VoicesAndParts
 }

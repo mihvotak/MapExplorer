@@ -673,6 +673,7 @@ namespace MapsExplorer
 					dunge.MembersSumHp += member.Hp;
 			}
 			dunge.Voices = new List<VoiceKind>[dunge.Moves.Count + 1];
+			dunge.StepTexts = new List<string>[dunge.Moves.Count + 1];
 			// Log reading
 			{
 				var dateDivs = document.QuerySelectorAll("div.lastduelpl_f");
@@ -791,6 +792,12 @@ namespace MapsExplorer
 					}
 					var lineContentEl = logLine.QuerySelector("div.text_content");
 					string lineText = lineContentEl.TextContent;
+					if (stepI >= 0 && stepI < dunge.StepTexts.Length)
+					{
+						if (dunge.StepTexts[stepI] == null)
+							dunge.StepTexts[stepI] = new List<string>();
+						dunge.StepTexts[stepI].Add(lineText);
+					}
 					string turnText = turnEl.TextContent;
 					if (bold)
 						AddImportant(dunge, lineText);
@@ -1198,7 +1205,7 @@ namespace MapsExplorer
 						bool firstBlock = true;
 						boss.Steps = boss.Hps.Count - 2;
 						boss.InfluencesByStep = new int[boss.Steps + 1];
-						if (_mode == DungeonExploreMode.HeroDamages)
+						if (_mode == DungeonExploreMode.HeroDamages || _mode == DungeonExploreMode.BossDamages)
 							boss.TextLines = new List<TextLine>[boss.Steps + 1];
 						for (int i = 0; i < logLines.Length; i++)
 						{
@@ -1243,7 +1250,7 @@ namespace MapsExplorer
 									var m = _partsKindsRegex.Matches(lineText);
 									boss.PartVoices.Add(m[0].Groups[0].Value);
 								}
-								if (_mode == DungeonExploreMode.HeroDamages && stepI < boss.TextLines.Length - 1)
+								if ((_mode == DungeonExploreMode.HeroDamages || _mode == DungeonExploreMode.BossDamages) && stepI < boss.TextLines.Length - 1)
 								{
 									var strBlock = logLine.QuerySelector("div.text_content");
 									var strBlockS = logLine.QuerySelector("span.t");
