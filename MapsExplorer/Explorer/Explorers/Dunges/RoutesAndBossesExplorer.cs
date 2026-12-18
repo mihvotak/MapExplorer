@@ -20,6 +20,9 @@ public class RoutesAndBossesExplorer : ExplorerBase
 		StringBuilder builderNonRoute = new StringBuilder();
 		builderNonRoute.Append("Непутевые боссы — расстояние до клада\n");
 		builderNonRoute.Append(string.Join("\t", new string[] { "Ссылка", "Дата", "Категория", "Тип", "Этаж", "Имя", "X", "Y", "Real", "Min", "Abils", "TreasureDistance" }) + "\n");
+		StringBuilder builderRoute2 = new StringBuilder();
+		builderRoute2.Append("Полуфиналы — расстояния\n");
+		builderRoute2.Append(string.Join("\t", new string[] { "Ссылка", "Дата", "Категория", "Тип", "Этаж", "Имя", "X", "Y", "Real", "Min", "Abils", "TreasureDistance", "EnterToTreasureReal", "EnterToTreasureMin" }) + "\n");
 		for (int i = 0; i < _resultLines.Count; i++)
 		{
 			LogLine line = _resultLines[i];
@@ -132,7 +135,35 @@ public class RoutesAndBossesExplorer : ExplorerBase
                 string tr2 = string.Join("\t", tds2);
 				builderNonRoute.Append(tr2 + "\n");
 			}
-			if (showOne)
+            // Полуфиналы — расстояния
+            DungeonRoutesHandler.RouteCell treasureRoute = map.Grid.GetCell(dunge.TreasurePos.Pos);
+            foreach (Boss boss in dunge.Bosses)
+            {
+                if (boss.Pos.Floor != dunge.LastFloor)
+                    continue;
+                if (!boss.IsRouting)
+                    continue;
+                if (boss.AbilsCount != boss.Pos.Floor + 1)
+                    continue;
+                List<string> tds2 = new List<string>();
+                tds2.Add(line.Link);
+                tds2.Add(Utils.GetDateAndTimeString(line.DateTime));
+                tds2.Add((dunge.LookAsAqua && dunge.LogLine.Category != MapCategory.Аква) ? "Аква!" : dunge.LogLine.Category.ToString());
+                tds2.Add(line.DungeKind.ToString());
+                tds2.Add(boss.Pos.Floor + "");
+                tds2.Add(boss.Name);
+                tds2.Add((boss.Pos.Pos - map.EnterPos).x + "");
+                tds2.Add(-(boss.Pos.Pos - map.EnterPos).y + "");
+                tds2.Add(boss.BossToTreasureRealLen + "");
+                tds2.Add(boss.BossToTreasureMinLen + "");
+                tds2.Add(boss.AbilsCount + "");
+                tds2.Add((boss.Pos.Pos - dunge.TreasurePos.Pos).SumMagnitude + "");
+                tds2.Add(treasureRoute.RealStep.ToString());
+                tds2.Add(treasureRoute.MinStep.ToString());
+                string tr2 = string.Join("\t", tds2);
+                builderRoute2.Append(tr2 + "\n");
+            }
+            if (showOne)
 			{
 				for (int y = 0; y < map.Height; y++)
 				{
@@ -169,8 +200,10 @@ public class RoutesAndBossesExplorer : ExplorerBase
 			}
 			ReportProgress(i);
 		}
-		// Непутевые боссы — после основной таблицы
-		builder.Append(builderNonRoute.ToString());
+        // Непутевые боссы
+        builder.Append(builderNonRoute.ToString());
+        // Полуфиналы
+        builder.Append("\n").Append(builderRoute2.ToString());
 
 		void WriteResultGraph(string name, int[,] data)
 		{
